@@ -64,6 +64,7 @@ export function NextelcoHomeNav({ onContact }: { onContact: () => void }) {
           <a href="#stack">Servicios</a>
           <Link to="/erp">ERP</Link>
           <Link to="/portafolio-web">Portafolio web</Link>
+          <Link to="/cursos">Cursos</Link>
           <Link to="/experiencia">Experiencia</Link>
           <a href={ERP_LOGIN_URL}>
             Acceder al ERP <ArrowUpRight size={15} aria-hidden="true" />
@@ -104,6 +105,9 @@ export function NextelcoHomeNav({ onContact }: { onContact: () => void }) {
           </a>
           <Link to="/portafolio-web" onClick={() => setMenuOpen(false)}>
             Portafolio web
+          </Link>
+          <Link to="/cursos" onClick={() => setMenuOpen(false)}>
+            Cursos
           </Link>
           <Link to="/experiencia" onClick={() => setMenuOpen(false)}>
             Experiencia
