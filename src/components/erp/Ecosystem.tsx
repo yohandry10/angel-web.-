@@ -1,102 +1,151 @@
 import { useState } from "react";
 import { Ic } from "./Icons";
+import "./ModulesGrid.css";
 
 const ECOSYSTEM = [
   {
     icon: Ic.cart,
     cat: "Ventas",
     name: "Ventas y gestión comercial",
-    desc: "Cotizaciones con aprobación, pedidos, reserva de stock, listas de precios por cliente, vendedor o marca, control de crédito y comisiones.",
+    points: [
+      "Aprueba cotizaciones, registra pedidos y reserva existencias.",
+      "Configura precios por cliente, vendedor o marca, crédito y comisiones.",
+    ],
   },
   {
     icon: Ic.flash,
     cat: "POS",
     name: "Punto de venta y cajas",
-    desc: "Apertura y cierre de caja, cobros por medio de pago, tickets, ingresos, egresos y control de diferencias. Sigue vendiendo sin conexión en la app de escritorio.",
+    points: [
+      "Abre y cierra caja; registra cobros, tickets, ingresos y egresos.",
+      "Controla diferencias y vende sin conexión desde la aplicación de escritorio.",
+    ],
   },
   {
     icon: Ic.box,
     cat: "Compras",
     name: "Compras y proveedores",
-    desc: "Cotizaciones y órdenes con aprobación, fechas de entrega, recepciones parciales, factura del proveedor y devoluciones a proveedor.",
+    points: [
+      "Aprueba cotizaciones y órdenes; registra las fechas de entrega.",
+      "Gestiona recepciones parciales, facturas y devoluciones al proveedor.",
+    ],
   },
   {
     icon: Ic.boxes,
     cat: "Inventario",
     name: "Inventario y almacenes",
-    desc: "Varios almacenes y ubicaciones, stock reservado y disponible, transferencias, ajustes y kardex físico y valorizado.",
+    points: [
+      "Consulta stock disponible y reservado por almacén y ubicación.",
+      "Registra transferencias y ajustes en el kardex físico y valorizado.",
+    ],
   },
   {
     icon: Ic.receipt,
     cat: "PECOSA",
     name: "PECOSA",
-    desc: "Pedido comprobante de salida para entregar bienes del almacén a áreas internas, con aprobación y registro en el kardex.",
+    points: [
+      "Solicita y aprueba salidas de bienes para áreas internas.",
+      "Entrega desde el almacén y registra el comprobante en el kardex.",
+    ],
   },
   {
     icon: Ic.globe,
     cat: "Logística",
     name: "Logística y despachos",
-    desc: "Picking, packing, despachos parciales, pendientes, tránsito, entrega e incidencias, enlazados al pedido y a la guía de remisión.",
+    points: [
+      "Organiza picking, packing, despachos parciales y pedidos pendientes.",
+      "Vincula tránsito, entrega e incidencias con pedido y guía de remisión.",
+    ],
   },
   {
     icon: Ic.layers,
     cat: "Devoluciones",
     name: "Devoluciones",
-    desc: "Solicitudes de devolución, recepciones parciales, notas de crédito, saldos a favor y reembolsos.",
+    points: [
+      "Registra solicitudes, recepciones parciales y notas de crédito.",
+      "Gestiona saldos a favor y reembolsos derivados de cada devolución.",
+    ],
   },
   {
     icon: Ic.bank,
     cat: "Finanzas",
     name: "Cuentas por cobrar y pagar",
-    desc: "Saldos, vencimientos, cobros, pagos, anticipos y saldos a favor. Retenciones, percepciones y detracciones, con su depósito y efecto en la cuenta.",
+    points: [
+      "Controla saldos, vencimientos, cobros, pagos, anticipos y saldos a favor.",
+      "Registra retenciones, percepciones y detracciones; controla su depósito y efecto.",
+    ],
   },
   {
     icon: Ic.trendUp,
     cat: "Tesorería",
     name: "Bancos y conciliación",
-    desc: "Cajas y bancos, importación de extractos, conciliación manual y automática, tipo de cambio y proyección de flujo de caja.",
+    points: [
+      "Opera cajas y bancos; importa extractos y concilia manual o automáticamente.",
+      "Consulta el tipo de cambio y proyecta el flujo de caja.",
+    ],
   },
   {
     icon: Ic.calc,
     cat: "Contabilidad",
     name: "Contabilidad",
-    desc: "Plan de cuentas, asientos desde operaciones, confirmación y reversión, cierre y reapertura de períodos con permisos.",
+    points: [
+      "Configura el plan contable y confirma o revierte asientos de operaciones.",
+      "Cierra y reabre períodos según los permisos asignados.",
+    ],
   },
   {
     icon: Ic.database,
     cat: "Contabilidad",
     name: "Costos, activos y presupuestos",
-    desc: "Centros de costo, presupuestos, multimoneda y diferencias de cambio, activos fijos y depreciación, plantillas recurrentes y devengos.",
+    points: [
+      "Asigna centros de costo y presupuestos; contabiliza en varias monedas y registra diferencias de cambio.",
+      "Calcula depreciación de activos fijos y controla plantillas recurrentes y devengos.",
+    ],
   },
   {
     icon: Ic.fileCheck,
     cat: "SUNAT",
     name: "Documentos electrónicos",
-    desc: "Facturas, boletas, notas de crédito y débito y guías de remisión electrónicas, con seguimiento de estados y errores.",
+    points: [
+      "Gestiona facturas, boletas, notas de crédito y débito, y guías electrónicas.",
+      "Consulta el estado de cada comprobante y revisa sus errores.",
+    ],
   },
   {
     icon: Ic.flag,
     cat: "SIRE · PLE",
     name: "SIRE y libros electrónicos",
-    desc: "Preparación de SIRE de ventas y compras con comparación por período, y libros electrónicos PLE en los formatos implementados.",
+    points: [
+      "Prepara el SIRE de ventas y compras comparando por período.",
+      "Genera libros PLE en los formatos electrónicos implementados.",
+    ],
   },
   {
     icon: Ic.users,
     cat: "RRHH",
     name: "RRHH y planillas",
-    desc: "Contratos, horarios, asistencia, vacaciones, boletas, CTS, liquidaciones y preparación de información para PLAME y T-Registro.",
+    points: [
+      "Gestiona contratos, horarios, asistencia, vacaciones y boletas.",
+      "Calcula CTS y liquidaciones; prepara datos para PLAME y T-Registro.",
+    ],
   },
   {
     icon: Ic.building,
     cat: "Control",
     name: "Empresas, sucursales y permisos",
-    desc: "Establecimientos con sus almacenes, cajas y series. Acceso por usuario, rol, permiso y establecimiento, con auditoría de acciones.",
+    points: [
+      "Configura establecimientos con sus almacenes, cajas y series.",
+      "Controla accesos por usuario, rol, permiso y establecimiento; audita acciones.",
+    ],
   },
   {
     icon: Ic.cpu,
     cat: "Reportes",
     name: "Reportes y exportaciones",
-    desc: "Tableros comerciales, financieros, contables y operativos; balance de comprobación, estados financieros y exportación a Excel y PDF.",
+    points: [
+      "Consulta tableros comerciales, financieros, contables y operativos.",
+      "Revisa balance de comprobación y estados financieros; exporta a Excel/PDF.",
+    ],
   },
 ];
 
@@ -125,20 +174,15 @@ const MODULE_GROUPS = [
 export default function Ecosystem() {
   const [active, setActive] = useState(MODULE_GROUPS[0].id);
   return (
-    <section id="modulos" className="erp-modules-section" aria-labelledby="erp-modules-title">
+    <section id="modulos" className="erp-module-catalog" aria-labelledby="erp-modules-title">
       <div className="erp-section-shell">
-        <div className="erp-modules-heading" data-reveal="group">
+        <header className="erp-module-catalog-heading" data-reveal="group">
           <h2 id="erp-modules-title">
-            16 módulos.
-            <br />
-            <span>Un solo sistema.</span>
+            16 módulos. <span>Un solo sistema.</span>
           </h2>
-          <p>
-            Explora el ERP por área. De la primera cotización al cierre contable, sin perder la
-            conexión entre operaciones.
-          </p>
-        </div>
-        <div className="erp-modules-layout" data-reveal="group">
+          <p>Explora las cuatro áreas del ERP, de la primera cotización al cierre contable.</p>
+        </header>
+        <div className="erp-module-catalog-layout" data-reveal="group">
           <div className="erp-module-navigation" role="group" aria-label="Áreas de los módulos">
             {MODULE_GROUPS.map((item) => (
               <button
@@ -166,30 +210,34 @@ export default function Ecosystem() {
               role="region"
               aria-label={`Módulos de ${group.name.toLowerCase()}`}
             >
-              <div className="erp-module-detail-heading">
-                <h3>{group.title}</h3>
-                <a href="#cta" className="erp-modules-question">
-                  Solicitar una demo <Ic.arrowR size={17} aria-hidden="true" />
-                </a>
-              </div>
-              <dl className="erp-module-list">
+              <h3 className="erp-module-catalog-group-title">{group.title}</h3>
+              <div className="erp-module-catalog-grid">
                 {group.items.map((index) => {
                   const item = ECOSYSTEM[index];
                   const Icon = item.icon;
                   return (
-                    <div key={item.name}>
-                      <dt>
-                        <Icon aria-hidden="true" />
-                        {item.name}
-                      </dt>
-                      <dd>{item.desc}</dd>
-                    </div>
+                    <article className="erp-module-catalog-item" key={item.name}>
+                      <div className="erp-module-catalog-item-head">
+                        <span className="erp-module-catalog-icon">
+                          <Icon size={19} aria-hidden="true" />
+                        </span>
+                        <h4>{item.name}</h4>
+                      </div>
+                      <ul className="erp-module-catalog-points">
+                        {item.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </article>
                   );
                 })}
-              </dl>
+              </div>
+              <a href="#cta" className="erp-module-catalog-action">
+                Solicitar una demo <Ic.arrowR size={17} aria-hidden="true" />
+              </a>
             </div>
           ))}
-          <p className="erp-modules-country">
+          <p className="erp-module-catalog-country">
             Web y aplicación de escritorio, con configuración por empresa. Alcance descrito para
             Perú; consulta las funciones disponibles para Argentina y Colombia.
           </p>

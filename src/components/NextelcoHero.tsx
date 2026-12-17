@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  ChevronDown,
   CloudCog,
   Code2,
   Database,
@@ -15,6 +16,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { preloadContactModal } from "@/lib/contact-loader";
 import { ERP_LOGIN_URL } from "@/lib/erp-access";
 import "./NextelcoHero.css";
+import "./CorporateNavigation.css";
 
 const SERVICES = [
   { name: "DEVOPS", detail: "Cloud, CI/CD y automatización.", icon: CloudCog, href: "#stack" },
@@ -35,97 +37,167 @@ const SERVICES = [
   },
 ];
 
+// An independent ERP presentation preview must never point at a missing academy route.
+const hasAcademy = Object.keys(import.meta.glob("../routes/cursos.index.tsx")).length > 0;
+
 export function NextelcoHomeNav({ onContact }: { onContact: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const companyRef = useRef<HTMLDivElement>(null);
+  const companyToggle = useRef<HTMLButtonElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const closeMobile = () => setMenuOpen(false);
 
   useEffect(() => {
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    if (!companyOpen) return;
+    const outside = (event: PointerEvent) => {
+      if (!companyRef.current?.contains(event.target as Node)) setCompanyOpen(false);
     };
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("keydown", escape);
-    };
-  }, []);
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [companyOpen]);
 
   return (
-    <header className="reference-nav">
+    <header
+      className="reference-nav corporate-nav-priority"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (companyOpen) {
+          setCompanyOpen(false);
+          companyToggle.current?.focus();
+        } else if (menuOpen) {
+          closeMobile();
+          menuToggle.current?.focus();
+        }
+      }}
+    >
       <div className="reference-nav-inner">
         <a
           className="reference-nav-logo"
           href="#inicio"
           aria-label="NEXTELCO — inicio"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMobile}
         >
           <BrandLogo />
         </a>
         <nav className="reference-nav-links" aria-label="Principal">
-          <a href="#proceso">Proceso</a>
           <a href="#stack">Servicios</a>
           <Link to="/erp">ERP</Link>
           <Link to="/portafolio-web">Portafolio web</Link>
-          <Link to="/cursos">Cursos</Link>
-          <Link to="/experiencia">Experiencia</Link>
-          <a href={ERP_LOGIN_URL}>
-            Acceder al ERP <ArrowUpRight size={15} aria-hidden="true" />
+          {hasAcademy && <a href="/cursos">Cursos</a>}
+          <div
+            className="corporate-nav-company"
+            ref={companyRef}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) setCompanyOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              ref={companyToggle}
+              aria-controls="corporate-company-nav"
+              aria-expanded={companyOpen}
+              onClick={() => setCompanyOpen(!companyOpen)}
+            >
+              Conócenos <ChevronDown size={14} aria-hidden />
+            </button>
+            <div
+              id="corporate-company-nav"
+              className="corporate-nav-disclosure"
+              hidden={!companyOpen}
+            >
+              <Link to="/experiencia" onClick={() => setCompanyOpen(false)}>
+                Experiencia
+              </Link>
+              <a href="#proceso" onClick={() => setCompanyOpen(false)}>
+                Proceso de trabajo
+              </a>
+              <a href="#bio" onClick={() => setCompanyOpen(false)}>
+                Equipo
+              </a>
+            </div>
+          </div>
+        </nav>
+        <div className="corporate-nav-utilities" aria-label="Acciones">
+          <a className="corporate-nav-login" href={ERP_LOGIN_URL}>
+            Acceder al ERP <ArrowUpRight size={14} aria-hidden />
           </a>
           <button
             type="button"
+            className="corporate-nav-contact"
             onClick={onContact}
             onPointerEnter={preloadContactModal}
             onFocus={preloadContactModal}
           >
-            Conversemos <ArrowUpRight size={15} />
+            Conversemos <ArrowUpRight size={15} aria-hidden />
           </button>
-        </nav>
+        </div>
         <button
           className="reference-menu-toggle"
           type="button"
+          ref={menuToggle}
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
           aria-controls="home-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => {
+            setCompanyOpen(false);
+            setMenuOpen(!menuOpen);
+          }}
         >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
         </button>
       </div>
-      {menuOpen && (
-        <nav className="reference-mobile-nav" id="home-navigation" aria-label="Navegación móvil">
-          <a href="#proceso" onClick={() => setMenuOpen(false)}>
-            Proceso
+      <nav
+        className="reference-mobile-nav corporate-nav-mobile"
+        id="home-navigation"
+        aria-label="Navegación móvil"
+        hidden={!menuOpen}
+      >
+        <div className="corporate-nav-mobile-main">
+          <p>Soluciones</p>
+          <a href="#stack" onClick={closeMobile}>
+            Servicios <ArrowUpRight size={16} aria-hidden />
           </a>
-          <a href="#stack" onClick={() => setMenuOpen(false)}>
-            Servicios
-          </a>
-          <Link to="/erp" onClick={() => setMenuOpen(false)}>
-            NEXTELCO ERP
+          <Link to="/erp" onClick={closeMobile}>
+            NEXTELCO ERP <ArrowUpRight size={16} aria-hidden />
           </Link>
-          <a href={ERP_LOGIN_URL} onClick={() => setMenuOpen(false)}>
-            Acceder al ERP <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-          <Link to="/portafolio-web" onClick={() => setMenuOpen(false)}>
-            Portafolio web
+          <Link to="/portafolio-web" onClick={closeMobile}>
+            Portafolio web <ArrowUpRight size={16} aria-hidden />
           </Link>
-          <Link to="/cursos" onClick={() => setMenuOpen(false)}>
-            Cursos
-          </Link>
-          <Link to="/experiencia" onClick={() => setMenuOpen(false)}>
-            Experiencia
-          </Link>
-          <a href="#bio" onClick={() => setMenuOpen(false)}>
-            Equipo
-          </a>
+          {hasAcademy && (
+            <a href="/cursos" onClick={closeMobile}>
+              Cursos <ArrowUpRight size={16} aria-hidden />
+            </a>
+          )}
+        </div>
+        <div className="corporate-nav-mobile-utilities">
           <button
             type="button"
+            className="corporate-nav-contact"
             onClick={() => {
-              setMenuOpen(false);
+              closeMobile();
               onContact();
             }}
           >
-            Conversemos <ArrowUpRight size={18} />
+            Conversemos <ArrowUpRight size={18} aria-hidden />
           </button>
-        </nav>
-      )}
+          <a href={ERP_LOGIN_URL} onClick={closeMobile}>
+            Acceder al ERP <ArrowUpRight size={18} aria-hidden />
+          </a>
+        </div>
+        <div className="corporate-nav-mobile-company">
+          <p>Sobre NEXTELCO</p>
+          <Link to="/experiencia" onClick={closeMobile}>
+            Experiencia
+          </Link>
+          <a href="#proceso" onClick={closeMobile}>
+            Proceso de trabajo
+          </a>
+          <a href="#bio" onClick={closeMobile}>
+            Equipo
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }
