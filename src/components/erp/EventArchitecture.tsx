@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Ic } from "./Icons";
+import { Ic, type IconProps } from "./Icons";
+import "./EventArchitectureEditorial.css";
 
-type IconT = React.ComponentType<{ size?: number; className?: string }>;
+type IconT = React.ComponentType<IconProps>;
 
 interface Effect {
   icon: IconT;
@@ -14,6 +15,7 @@ interface Flow {
   id: string;
   tab: string;
   steps: string[];
+  originStep: string;
   trigger: {
     icon: IconT;
     label: string;
@@ -34,6 +36,7 @@ const FLOWS: Flow[] = [
     id: "venta",
     tab: "Venta",
     steps: ["Cotización", "Pedido", "Reserva", "Despacho", "Factura", "Cobro"],
+    originStep: "Pedido",
     trigger: {
       icon: Ic.cart,
       label: "Pedido aprobado",
@@ -89,6 +92,7 @@ const FLOWS: Flow[] = [
     id: "compra",
     tab: "Compra",
     steps: ["Orden", "Recepción", "Factura del proveedor", "Pago"],
+    originStep: "Recepción",
     trigger: {
       icon: Ic.box,
       label: "Recepción registrada",
@@ -144,6 +148,7 @@ const FLOWS: Flow[] = [
     id: "devolucion",
     tab: "Devolución",
     steps: ["Solicitud", "Recepción", "Nota de crédito", "Saldo a favor o reembolso"],
+    originStep: "Recepción",
     trigger: {
       icon: Ic.layers,
       label: "Devolución recibida",
@@ -199,6 +204,7 @@ const FLOWS: Flow[] = [
     id: "planilla",
     tab: "Planilla",
     steps: ["Asistencia y conceptos", "Planilla", "Boleta", "Pago"],
+    originStep: "Planilla",
     trigger: {
       icon: Ic.users,
       label: "Planilla aprobada",
@@ -252,122 +258,202 @@ const FLOWS: Flow[] = [
   },
 ];
 
+const positive = new Set([
+  "Reservado",
+  "Calculada",
+  "Actualizado",
+  "Registrado",
+  "Consolidado",
+  "Generadas",
+  "Calculado",
+  "Programado",
+  "Generado",
+]);
+const inProgress = new Set(["En curso", "Parcial"]);
+
+function EffectGroup({ title, effects }: { title: string; effects: Effect[] }) {
+  return (
+    <section className="erp-operation__effects">
+      <h4>{title}</h4>
+      <ul>
+        {effects.map(({ name, headline, status, icon: Icon }) => (
+          <li className="erp-operation__effect" key={name}>
+            <span className="erp-operation__effect-icon">
+              <Icon size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>{name}</strong>
+              <p>{headline}</p>
+            </div>
+            <span
+              className="erp-operation__status"
+              data-tone={
+                positive.has(status) ? "done" : inProgress.has(status) ? "live" : "pending"
+              }
+            >
+              {status}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function OperationDocument({ flow }: { flow: Flow }) {
+  const TriggerIcon = flow.trigger.icon;
+  return (
+    <div className="erp-operation__source">
+      <div className="erp-operation__region-label">
+        <span className="erp-operation__index" aria-hidden="true">
+          01
+        </span>
+        Documento de origen
+      </div>
+      <article className="erp-operation__document" aria-label="Documento de ejemplo">
+        <header className="erp-operation__document-bar">
+          <span className="erp-operation__document-icon">
+            <TriggerIcon size={23} aria-hidden="true" />
+          </span>
+          <span className="erp-operation__demo">Ejemplo</span>
+        </header>
+        <div className="erp-operation__document-main">
+          <p className="erp-operation__document-event">{flow.trigger.label}</p>
+          <h3>{flow.trigger.title}</h3>
+          <p className="erp-operation__document-context">{flow.trigger.subtitle}</p>
+        </div>
+        <dl className="erp-operation__document-total">
+          <dt>{flow.trigger.amountLabel}</dt>
+          <dd>{flow.trigger.amount}</dd>
+        </dl>
+        <footer className="erp-operation__document-foot">
+          <span>{flow.trigger.code}</span>
+          <span className="erp-operation__document-state">{flow.trigger.note}</span>
+        </footer>
+      </article>
+    </div>
+  );
+}
+
 export default function EventArchitecture() {
   const [active, setActive] = useState(FLOWS[0].id);
   const flow = FLOWS.find((item) => item.id === active) ?? FLOWS[0];
-  const TriggerIcon = flow.trigger.icon;
   return (
-    <section id="arquitectura" className="erp-flow-section">
-      <div className="erp-section-shell">
-        <div className="erp-flow-heading" data-reveal="group">
-          <h2>
-            Una operación.
-            <br />
-            Todo conectado.
-          </h2>
-          <p>
+    <section id="arquitectura" className="erp-operation" aria-labelledby="erp-operation-title">
+      <div className="erp-operation__shell">
+        <div className="erp-operation__intro" data-reveal="group">
+          <div>
+            <p className="erp-operation__kicker">El ERP en acción</p>
+            <h2 id="erp-operation-title">
+              Una operación.
+              <br />
+              <span>Todo conectado.</span>
+            </h2>
+          </div>
+          <p className="erp-operation__lead">
             Un pedido reserva el stock, activa el despacho y conecta facturación, cobranza y
             contabilidad. Cada paso conserva su origen, sus permisos y su historial.
           </p>
         </div>
-        <div
-          className="erp-flow-tabs"
-          role="tablist"
-          aria-label="Explorar recorridos de la operación"
-        >
-          {FLOWS.map((item, index) => (
-            <button
-              key={item.id}
-              id={`erp-flow-tab-${item.id}`}
-              role="tab"
-              aria-selected={active === item.id}
-              aria-controls="erp-flow-panel"
-              tabIndex={active === item.id ? 0 : -1}
-              onClick={() => setActive(item.id)}
-              onKeyDown={(event) => {
-                let next = index;
-                if (event.key === "ArrowRight") next = (index + 1) % FLOWS.length;
-                else if (event.key === "ArrowLeft")
-                  next = (index - 1 + FLOWS.length) % FLOWS.length;
-                else if (event.key === "Home") next = 0;
-                else if (event.key === "End") next = FLOWS.length - 1;
-                else return;
-                event.preventDefault();
-                setActive(FLOWS[next].id);
-                event.currentTarget.parentElement
-                  ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-                  [next]?.focus();
-              }}
-            >
-              {item.tab}
-            </button>
-          ))}
+
+        <div className="erp-operation__controls">
+          <span aria-hidden="true">Explora un recorrido</span>
+          <div
+            className="erp-operation__tabs"
+            role="tablist"
+            aria-label="Explorar recorridos de la operación"
+          >
+            {FLOWS.map((item, index) => (
+              <button
+                type="button"
+                key={item.id}
+                id={`erp-flow-tab-${item.id}`}
+                role="tab"
+                aria-selected={active === item.id}
+                aria-controls="erp-flow-panel"
+                tabIndex={active === item.id ? 0 : -1}
+                onClick={() => setActive(item.id)}
+                onKeyDown={(event) => {
+                  let next = index;
+                  if (event.key === "ArrowRight") next = (index + 1) % FLOWS.length;
+                  else if (event.key === "ArrowLeft")
+                    next = (index - 1 + FLOWS.length) % FLOWS.length;
+                  else if (event.key === "Home") next = 0;
+                  else if (event.key === "End") next = FLOWS.length - 1;
+                  else return;
+                  event.preventDefault();
+                  setActive(FLOWS[next].id);
+                  event.currentTarget.parentElement
+                    ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                    [next]?.focus();
+                }}
+              >
+                {item.tab}
+              </button>
+            ))}
+          </div>
         </div>
+
         <div
           id="erp-flow-panel"
           role="tabpanel"
           aria-labelledby={`erp-flow-tab-${flow.id}`}
-          className="erp-flow-workspace"
-          data-reveal="group"
-          data-ui
+          className="erp-operation__panel"
+          tabIndex={0}
         >
-          <div className="erp-flow-source">
-            <div className="erp-flow-source-top">
-              <span>{flow.trigger.label}</span>
-              <span>Ejemplo</span>
+          <OperationDocument flow={flow} />
+          <div className="erp-operation__path">
+            <div className="erp-operation__region-label">
+              <span className="erp-operation__index" aria-hidden="true">
+                02
+              </span>
+              Recorrido de {flow.tab.toLowerCase()}
             </div>
-            <TriggerIcon />
-            <h3>{flow.trigger.title}</h3>
-            <p>{flow.trigger.subtitle}</p>
-            <strong>{flow.trigger.amount}</strong>
-            <small>{flow.trigger.amountLabel}</small>
-            <div className="erp-flow-source-bottom">
-              <span>{flow.trigger.code}</span>
-              <span>{flow.trigger.note}</span>
-            </div>
-          </div>
-          <div className="erp-flow-results">
-            <ol className="erp-flow-steps" aria-label={`Recorrido de ${flow.tab.toLowerCase()}`}>
+            <ol
+              className="erp-operation__timeline"
+              aria-label={`Etapas de ${flow.tab.toLowerCase()}`}
+              data-steps={flow.steps.length}
+            >
               {flow.steps.map((step, index) => (
-                <li key={step}>
-                  {index > 0 && <Ic.arrowR size={12} aria-hidden="true" />}
+                <li key={step} data-origin={step === flow.originStep}>
+                  <span className="erp-operation__timeline-stop" aria-hidden="true">
+                    {index + 1}
+                  </span>
                   <span>{step}</span>
+                  {step === flow.originStep && <small>Origen</small>}
                 </li>
               ))}
             </ol>
-            {[...flow.top, ...flow.bot].map((effect) => {
-              const Icon = effect.icon;
-              return (
-                <div className="erp-flow-result" key={effect.name}>
-                  <Icon />
-                  <div>
-                    <strong>{effect.name}</strong>
-                    <p>{effect.headline}</p>
-                  </div>
-                  <span>{effect.status}</span>
-                </div>
-              );
-            })}
+            <div className="erp-operation__region-label erp-operation__region-label--effects">
+              <span className="erp-operation__index" aria-hidden="true">
+                03
+              </span>
+              Qué queda conectado
+            </div>
+            <div className="erp-operation__results">
+              <EffectGroup title="Operación y seguimiento" effects={flow.top} />
+              <EffectGroup title="Otras áreas vinculadas" effects={flow.bot} />
+            </div>
           </div>
         </div>
-        <div className="erp-flow-guarantees" data-reveal>
-          <span>
-            <Ic.layers />
-            Trazabilidad hasta el origen
-          </span>
-          <span>
-            <Ic.shield />
-            Permisos en cada paso
-          </span>
-          <span>
-            <Ic.clock />
-            Historial de acciones
-          </span>
+
+        <div className="erp-operation__foot">
+          <ul className="erp-operation__trust" aria-label="En todos los recorridos">
+            <li>
+              <Ic.layers size={16} aria-hidden="true" /> Trazabilidad hasta el origen
+            </li>
+            <li>
+              <Ic.shield size={16} aria-hidden="true" /> Permisos en cada paso
+            </li>
+            <li>
+              <Ic.clock size={16} aria-hidden="true" /> Historial de acciones
+            </li>
+          </ul>
+          <p className="erp-operation__disclaimer">
+            Recorridos ilustrativos con datos de ejemplo. El envío de comprobantes a SUNAT u OSE
+            depende de la configuración fiscal de cada empresa y de la respuesta de esos servicios.
+          </p>
         </div>
-        <p className="erp-flow-disclaimer">
-          Recorridos ilustrativos con datos de ejemplo. El envío de comprobantes a SUNAT u OSE
-          depende de la configuración fiscal de cada empresa y de la respuesta de esos servicios.
-        </p>
       </div>
     </section>
   );

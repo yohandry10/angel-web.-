@@ -1,0 +1,147 @@
+.corporate-nav-priority .reference-nav-inner {
+  gap: clamp(16px, 2.2vw, 36px);
+}
+.corporate-nav-priority .reference-nav-links {
+  margin-left: auto;
+  gap: clamp(12px, 1.65vw, 25px);
+  font-size: 0.94rem;
+}
+.corporate-nav-priority .corporate-nav-company {
+  position: relative;
+}
+.corporate-nav-priority .corporate-nav-company button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.corporate-nav-priority .corporate-nav-company button[aria-expanded="true"] {
+  color: var(--brand-blue);
+}
+.corporate-nav-priority .corporate-nav-company button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.corporate-nav-priority .corporate-nav-disclosure {
+  position: absolute;
+  inset: calc(100% + 7px) auto auto -14px;
+  min-width: 197px;
+  padding: 6px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  box-shadow: 0 16px 35px rgb(24 32 43 / 0.12);
+}
+.corporate-nav-priority [hidden] {
+  display: none !important;
+}
+.corporate-nav-priority .corporate-nav-disclosure a {
+  display: flex;
+  padding: 0 10px;
+  border-radius: 5px;
+}
+.corporate-nav-priority .corporate-nav-disclosure a:hover {
+  background: var(--site-panel);
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+.corporate-nav-priority .corporate-nav-utilities {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding-left: clamp(12px, 1.6vw, 24px);
+  border-left: 1px solid var(--site-line);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.corporate-nav-priority :is(.corporate-nav-login, .corporate-nav-contact) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.corporate-nav-priority .corporate-nav-login:hover {
+  color: var(--brand-blue);
+}
+.corporate-nav-priority .corporate-nav-contact {
+  background: var(--brand-blue);
+  color: var(--on-action);
+  border-radius: var(--control-radius);
+  padding: 0 13px;
+}
+.corporate-nav-priority .corporate-nav-contact:hover {
+  background: var(--brand-blue-hover);
+}
+.corporate-nav-priority .corporate-nav-mobile {
+  display: none;
+}
+.corporate-nav-priority .corporate-nav-mobile :is(a, button) {
+  min-height: 46px;
+}
+.corporate-nav-priority .corporate-nav-mobile p {
+  margin: 5px 0;
+  color: var(--site-muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.corporate-nav-priority .corporate-nav-mobile-main a {
+  padding-inline: 3px;
+  border-bottom: 1px solid var(--site-line);
+  font-weight: 620;
+}
+.corporate-nav-priority .corporate-nav-mobile-main a svg {
+  color: var(--brand-blue);
+}
+.corporate-nav-priority :is(.corporate-nav-mobile-utilities, .corporate-nav-mobile-company) {
+  padding-top: 10px;
+}
+.corporate-nav-priority .corporate-nav-mobile-company {
+  border-top: 1px solid var(--site-line);
+}
+.corporate-nav-priority .corporate-nav-mobile-company a {
+  color: var(--site-muted);
+}
+.corporate-nav-priority .corporate-nav-mobile-utilities > :is(a, button) {
+  width: 100%;
+}
+.corporate-nav-priority .corporate-nav-mobile-utilities > a {
+  padding-inline: 3px;
+}
+@media (max-width: 1140px), (max-width: 1200px) and (orientation: portrait) {
+  .corporate-nav-priority .reference-nav-inner {
+    justify-content: space-between;
+  }
+  .corporate-nav-priority :is(.reference-nav-links, .corporate-nav-utilities) {
+    display: none;
+  }
+  .corporate-nav-priority .reference-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--site-ink);
+    background: var(--surface);
+    border-radius: var(--control-radius);
+  }
+  .corporate-nav-priority .corporate-nav-mobile:not([hidden]) {
+    display: block;
+    padding-inline: var(--site-gutter);
+    max-height: calc(100dvh - var(--site-nav-height));
+  }
+}
+/* The site cursor is decorative. Menus use the native pointer so text remains visible. */
+@media (pointer: fine) {
+  body.cursor-ready :is(.corporate-nav-priority, .erp-nav-priority) {
+    cursor: default !important;
+  }
+  body.cursor-ready :is(.corporate-nav-priority, .erp-nav-priority) :is(a, button),
+  body.cursor-ready :is(.corporate-nav-priority, .erp-nav-priority) :is(a, button) * {
+    cursor: pointer !important;
+  }
+  body.cursor-ready:has(:is(.corporate-nav-priority, .erp-nav-priority):hover)
+    :is(.cursor-ring, .cursor-dot, .cursor-label) {
+    opacity: 0 !important;
+  }
+}
