@@ -3,19 +3,14 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Binary,
   Bot,
   Braces,
   Building2,
-  ChevronRight,
-  CircleCheck,
   CodeXml,
   Database,
   GitBranch,
-  Globe2,
   Menu,
   Radar,
-  Search,
   Send,
   ScanSearch,
   X,
@@ -114,58 +109,24 @@ export function AcademyHeader() {
   );
 }
 
-function PracticeDiagram() {
+const heroArtSources =
+  "/media/academy/estacion-de-creacion-640.webp 640w, /media/academy/estacion-de-creacion-1120.webp 1120w, /media/academy/estacion-de-creacion-1600.webp 1600w";
+const heroArtSizes = "(max-width: 900px) min(720px, 100vw), min(61vw, 1150px)";
+
+function AcademyHeroArt() {
   return (
-    <figure
-      className="academy-lab"
-      aria-label="Ejemplo de práctica: navegar, contrastar fuentes y preparar un resultado para revisar."
-    >
-      <div className="academy-lab__body" aria-hidden="true">
-        <div className="academy-lab__bar">
-          <span>
-            <span className="academy-lab__live" /> EJERCICIO GUIADO
-          </span>
-          <span>FLUJO 01</span>
-        </div>
-        <div className="academy-lab__workspace">
-          <div className="academy-lab__prompt">
-            <span className="academy-lab__prompt-icon">
-              <Bot size={20} strokeWidth={1.6} />
-            </span>
-            <div>
-              <small>OBJETIVO</small>
-              <strong>Investigar con un agente</strong>
-            </div>
-          </div>
-          <div className="academy-lab__steps">
-            <div>
-              <Globe2 size={19} />
-              <small>01</small>
-              <strong>Navegar</strong>
-            </div>
-            <ChevronRight className="academy-lab__connector" size={15} />
-            <div>
-              <Search size={19} />
-              <small>02</small>
-              <strong>Contrastar</strong>
-            </div>
-            <ChevronRight className="academy-lab__connector" size={15} />
-            <div>
-              <CircleCheck size={19} />
-              <small>03</small>
-              <strong>Entregar</strong>
-            </div>
-          </div>
-          <div className="academy-lab__result">
-            <span>
-              <Binary size={16} /> Resultado documentado
-            </span>
-            <span>REVISIÓN HUMANA</span>
-          </div>
-        </div>
-      </div>
-      <figcaption>Una práctica, de la pregunta al resultado.</figcaption>
-    </figure>
+    <picture className="academy-hero__art">
+      <source type="image/webp" srcSet={heroArtSources} sizes={heroArtSizes} />
+      <img
+        src="/media/academy/estacion-de-creacion-1120.webp"
+        width={1600}
+        height={1067}
+        alt="Estación de creación en tres dimensiones, con piezas negras y azul cobalto."
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+      />
+    </picture>
   );
 }
 
@@ -209,15 +170,16 @@ export function AcademyCatalog() {
   return (
     <main id="contenido-academia">
       <section className="academy-hero" aria-labelledby="academy-hero-title">
-        <div className="academy-shell academy-hero__grid">
+        <div className="academy-hero__grid">
           <div className="academy-hero__content">
-            <p className="academy-kicker">Formación práctica en tecnología</p>
+            <p className="academy-kicker">Academia NEXTELCO</p>
             <h1 id="academy-hero-title">
-              De aprender a <em>construir.</em>
+              <span>Crea software.</span>
+              <em>Diseña agentes.</em>
             </h1>
             <p className="academy-hero__intro">
-              Aprende desarrollo de software y crea agentes de IA que navegan, investigan y
-              automatizan partes de tu trabajo.
+              Aprende frontend, backend y Python creando proyectos. Diseña agentes de IA con
+              navegador para investigar, hacer auditorías SEO y preparar campañas.
             </p>
             <div className="academy-hero__actions">
               <a className="academy-button academy-button--primary" href="#catalogo">
@@ -228,7 +190,7 @@ export function AcademyCatalog() {
               </a>
             </div>
           </div>
-          <PracticeDiagram />
+          <AcademyHeroArt />
         </div>
       </section>
       <div className="academy-strip" aria-label="Áreas de práctica">
