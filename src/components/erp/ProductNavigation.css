@@ -1,0 +1,95 @@
+.erp-root .erp-nav-priority .erp-product-nav-inner {
+  gap: clamp(12px, 1.6vw, 27px);
+}
+.erp-root .erp-nav-priority .erp-product-links {
+  gap: clamp(12px, 1.4vw, 22px);
+  margin-left: auto;
+  font-size: 0.92rem;
+}
+.erp-root .erp-nav-priority .erp-product-links a {
+  white-space: nowrap;
+}
+.erp-root .erp-nav-priority .erp-product-nav-actions {
+  flex-shrink: 0;
+  gap: clamp(4px, 0.9vw, 14px);
+  padding-left: 8px;
+  border-left: 1px solid var(--site-line);
+}
+.erp-root .erp-nav-priority .erp-nav-review-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--site-ink);
+  font-size: 0.83rem;
+  font-weight: 610;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+.erp-root .erp-nav-priority .erp-nav-review-demo:hover {
+  color: var(--brand-blue);
+}
+.erp-root .erp-nav-priority .erp-nav-demo {
+  gap: 6px;
+  border-radius: var(--control-radius);
+}
+.erp-root .erp-nav-priority .erp-product-mobile-nav {
+  max-height: calc(100dvh - var(--site-nav-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--site-gutter);
+}
+.erp-root .erp-nav-priority .erp-nav-mobile-sections p {
+  margin-block: 4px 2px;
+  color: var(--site-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 650;
+}
+.erp-root .erp-nav-priority .erp-nav-mobile-sections a {
+  border-bottom: 1px solid var(--site-line);
+  font-weight: 620;
+}
+.erp-root .erp-nav-priority .erp-nav-mobile-actions {
+  display: grid;
+  gap: 4px;
+  margin-block: 12px 4px;
+}
+.erp-root .erp-nav-priority .erp-nav-mobile-actions a {
+  justify-content: space-between;
+}
+.erp-root .erp-nav-priority .erp-nav-mobile-login {
+  background: var(--brand-blue);
+  color: var(--on-action);
+  border-radius: var(--control-radius);
+  padding-inline: 12px;
+}
+.erp-root .erp-nav-priority .erp-product-mobile-nav {
+  display: none;
+}
+@media (max-width: 1140px) {
+  .erp-root .erp-nav-priority :is(.erp-product-links, .erp-nav-review-demo) {
+    display: none;
+  }
+  .erp-root .erp-nav-priority .erp-menu-button {
+    display: inline-grid;
+  }
+  .erp-root .erp-nav-priority .erp-product-nav-actions {
+    border: 0;
+    padding-left: 0;
+  }
+  .erp-root .erp-nav-priority .erp-product-mobile-nav {
+    display: flex;
+  }
+}
+@media (max-width: 420px) {
+  .erp-root .erp-nav-priority .nextelco-brandmark {
+    width: clamp(105px, 34vw, 140px);
+  }
+  .erp-root .erp-nav-priority .erp-nav-demo {
+    padding-inline: 10px;
+  }
+  .erp-root .erp-nav-priority .erp-nav-demo svg {
+    display: none;
+  }
+}
