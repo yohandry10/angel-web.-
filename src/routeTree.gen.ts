@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as ErpRouteImport } from './routes/erp'
 import { Route as ExperienciaRouteImport } from './routes/experiencia'
 import { Route as FacturacionElectronicaSunatRouteImport } from './routes/facturacion-electronica-sunat'
@@ -19,6 +20,10 @@ import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as SistemaPosPeruRouteImport } from './routes/sistema-pos-peru'
 import { Route as SoftwareInventarioRouteImport } from './routes/software-inventario'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
+import { Route as CursosIndexRouteImport } from './routes/cursos.index'
+import { Route as CursosSlugRouteImport } from './routes/cursos.$slug'
+import { Route as CursosEmpresasRouteImport } from './routes/cursos.empresas'
+import { Route as CursosRevisionRouteImport } from './routes/cursos.revision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +33,11 @@ const IndexRoute = IndexRouteImport.update({
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
   id: '/aviso-legal',
   path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CursosRoute = CursosRouteImport.update({
+  id: '/cursos',
+  path: '/cursos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ErpRoute = ErpRouteImport.update({
@@ -71,10 +81,31 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CursosIndexRoute = CursosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CursosRoute,
+} as any)
+const CursosSlugRoute = CursosSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CursosRoute,
+} as any)
+const CursosEmpresasRoute = CursosEmpresasRouteImport.update({
+  id: '/empresas',
+  path: '/empresas',
+  getParentRoute: () => CursosRoute,
+} as any)
+const CursosRevisionRoute = CursosRevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => CursosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/cursos': typeof CursosRouteWithChildren
   '/erp': typeof ErpRoute
   '/experiencia': typeof ExperienciaRoute
   '/facturacion-electronica-sunat': typeof FacturacionElectronicaSunatRoute
@@ -83,6 +114,10 @@ export interface FileRoutesByFullPath {
   '/sistema-pos-peru': typeof SistemaPosPeruRoute
   '/software-inventario': typeof SoftwareInventarioRoute
   '/api/contact': typeof ApiContactRoute
+  '/cursos/$slug': typeof CursosSlugRoute
+  '/cursos/empresas': typeof CursosEmpresasRoute
+  '/cursos/revision': typeof CursosRevisionRoute
+  '/cursos/': typeof CursosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -95,11 +130,16 @@ export interface FileRoutesByTo {
   '/sistema-pos-peru': typeof SistemaPosPeruRoute
   '/software-inventario': typeof SoftwareInventarioRoute
   '/api/contact': typeof ApiContactRoute
+  '/cursos/$slug': typeof CursosSlugRoute
+  '/cursos/empresas': typeof CursosEmpresasRoute
+  '/cursos/revision': typeof CursosRevisionRoute
+  '/cursos': typeof CursosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/cursos': typeof CursosRouteWithChildren
   '/erp': typeof ErpRoute
   '/experiencia': typeof ExperienciaRoute
   '/facturacion-electronica-sunat': typeof FacturacionElectronicaSunatRoute
@@ -108,12 +148,17 @@ export interface FileRoutesById {
   '/sistema-pos-peru': typeof SistemaPosPeruRoute
   '/software-inventario': typeof SoftwareInventarioRoute
   '/api/contact': typeof ApiContactRoute
+  '/cursos/$slug': typeof CursosSlugRoute
+  '/cursos/empresas': typeof CursosEmpresasRoute
+  '/cursos/revision': typeof CursosRevisionRoute
+  '/cursos/': typeof CursosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/aviso-legal'
+    | '/cursos'
     | '/erp'
     | '/experiencia'
     | '/facturacion-electronica-sunat'
@@ -122,6 +167,10 @@ export interface FileRouteTypes {
     | '/sistema-pos-peru'
     | '/software-inventario'
     | '/api/contact'
+    | '/cursos/$slug'
+    | '/cursos/empresas'
+    | '/cursos/revision'
+    | '/cursos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -134,10 +183,15 @@ export interface FileRouteTypes {
     | '/sistema-pos-peru'
     | '/software-inventario'
     | '/api/contact'
+    | '/cursos/$slug'
+    | '/cursos/empresas'
+    | '/cursos/revision'
+    | '/cursos'
   id:
     | '__root__'
     | '/'
     | '/aviso-legal'
+    | '/cursos'
     | '/erp'
     | '/experiencia'
     | '/facturacion-electronica-sunat'
@@ -146,11 +200,16 @@ export interface FileRouteTypes {
     | '/sistema-pos-peru'
     | '/software-inventario'
     | '/api/contact'
+    | '/cursos/$slug'
+    | '/cursos/empresas'
+    | '/cursos/revision'
+    | '/cursos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
+  CursosRoute: typeof CursosRouteWithChildren
   ErpRoute: typeof ErpRoute
   ExperienciaRoute: typeof ExperienciaRoute
   FacturacionElectronicaSunatRoute: typeof FacturacionElectronicaSunatRoute
@@ -175,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/aviso-legal'
       fullPath: '/aviso-legal'
       preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cursos': {
+      id: '/cursos'
+      path: '/cursos'
+      fullPath: '/cursos'
+      preLoaderRoute: typeof CursosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/erp': {
@@ -233,12 +299,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cursos/': {
+      id: '/cursos/'
+      path: '/'
+      fullPath: '/cursos/'
+      preLoaderRoute: typeof CursosIndexRouteImport
+      parentRoute: typeof CursosRoute
+    }
+    '/cursos/$slug': {
+      id: '/cursos/$slug'
+      path: '/$slug'
+      fullPath: '/cursos/$slug'
+      preLoaderRoute: typeof CursosSlugRouteImport
+      parentRoute: typeof CursosRoute
+    }
+    '/cursos/empresas': {
+      id: '/cursos/empresas'
+      path: '/empresas'
+      fullPath: '/cursos/empresas'
+      preLoaderRoute: typeof CursosEmpresasRouteImport
+      parentRoute: typeof CursosRoute
+    }
+    '/cursos/revision': {
+      id: '/cursos/revision'
+      path: '/revision'
+      fullPath: '/cursos/revision'
+      preLoaderRoute: typeof CursosRevisionRouteImport
+      parentRoute: typeof CursosRoute
+    }
   }
 }
+
+interface CursosRouteChildren {
+  CursosSlugRoute: typeof CursosSlugRoute
+  CursosEmpresasRoute: typeof CursosEmpresasRoute
+  CursosRevisionRoute: typeof CursosRevisionRoute
+  CursosIndexRoute: typeof CursosIndexRoute
+}
+
+const CursosRouteChildren: CursosRouteChildren = {
+  CursosSlugRoute: CursosSlugRoute,
+  CursosEmpresasRoute: CursosEmpresasRoute,
+  CursosRevisionRoute: CursosRevisionRoute,
+  CursosIndexRoute: CursosIndexRoute,
+}
+
+const CursosRouteWithChildren =
+  CursosRoute._addFileChildren(CursosRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoLegalRoute: AvisoLegalRoute,
+  CursosRoute: CursosRouteWithChildren,
   ErpRoute: ErpRoute,
   ExperienciaRoute: ExperienciaRoute,
   FacturacionElectronicaSunatRoute: FacturacionElectronicaSunatRoute,

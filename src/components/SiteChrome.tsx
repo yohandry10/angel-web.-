@@ -36,6 +36,7 @@ export function SiteFooter() {
             <Link to="/erp">NEXTELCO ERP</Link>
             <a href={ERP_LOGIN_URL}>Acceder al ERP</a>
             <Link to="/portafolio-web">Portafolio web</Link>
+            <Link to="/cursos">Cursos</Link>
             <Link to="/experiencia">Experiencia</Link>
             <Link to="/facturacion-electronica-sunat">Facturación SUNAT</Link>
             <Link to="/sistema-pos-peru">Sistema POS</Link>
