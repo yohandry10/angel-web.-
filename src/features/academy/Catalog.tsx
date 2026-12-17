@@ -13,12 +13,15 @@ import {
   Database,
   GitBranch,
   Globe2,
+  Menu,
   Radar,
   Search,
   Send,
   ScanSearch,
+  X,
 } from "lucide-react";
 import { courses } from "./catalog";
+import { BrandLogo } from "@/components/BrandLogo";
 
 type Course = (typeof courses)[number];
 type Track = Course["track"];
@@ -63,41 +66,51 @@ const tracks = [
 ];
 
 export function AcademyHeader() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="academy-nav">
+    <header
+      className="academy-nav"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          event.currentTarget.querySelector<HTMLButtonElement>(".academy-nav-toggle")?.focus();
+        }
+      }}
+    >
       <div className="academy-shell academy-nav__inner">
-        <a className="academy-brand" href="/cursos" aria-label="Inicio de NEXTELCO Academia">
-          <img src="/media/brand/nextelco-on-light.webp" alt="" width={125} height={42} />
-          <span>Academia</span>
-        </a>
-        <nav className="academy-nav__links" aria-label="Academia">
-          <a href="/cursos#catalogo">Cursos</a>
-          <a href="/cursos/empresas">
+        <div className="academy-brand">
+          <a className="academy-brand-logo" href="/" aria-label="NEXTELCO: inicio">
+            <BrandLogo />
+          </a>
+          <a className="academy-brand-section" href="/cursos" aria-label="Inicio de la Academia">
+            Academia
+          </a>
+        </div>
+        <button
+          type="button"
+          className="academy-nav-toggle"
+          aria-label={open ? "Cerrar menú de Academia" : "Abrir menú de Academia"}
+          aria-expanded={open}
+          aria-controls="navegacion-academia"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={21} aria-hidden /> : <Menu size={21} aria-hidden />}
+        </button>
+        <nav
+          className="academy-nav__links"
+          aria-label="Academia"
+          id="navegacion-academia"
+          data-open={open}
+        >
+          <a href="/cursos#catalogo" onClick={() => setOpen(false)}>
+            Cursos
+          </a>
+          <a href="/cursos/empresas" onClick={() => setOpen(false)}>
             Para empresas <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </nav>
       </div>
     </header>
-  );
-}
-
-export function AcademyFooter() {
-  return (
-    <footer className="academy-footer">
-      <div className="academy-shell">
-        <div className="academy-footer__brand">
-          NEXTELCO <span>Academia</span>
-        </div>
-        <nav aria-label="Enlaces de NEXTELCO Academia">
-          <a href="/cursos">Cursos</a>
-          <a href="/cursos/empresas">Para empresas</a>
-          <a href="/">
-            NEXTELCO <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <a href="/privacidad">Privacidad</a>
-        </nav>
-      </div>
-    </footer>
   );
 }
 

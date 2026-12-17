@@ -4,8 +4,8 @@
   left: 1rem;
   transform: translateY(-180%);
   padding: 0.65rem 1rem;
-  background: #fff;
-  color: #08182d;
+  background: var(--ac-card);
+  color: var(--ac-ink);
   z-index: 1000;
   border-radius: 0.4rem;
 }
@@ -65,7 +65,7 @@
   font-size: clamp(2.55rem, 6.15vw, 6rem);
   line-height: 0.97;
   font-weight: 680;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.05em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -96,16 +96,16 @@
   gap: 1rem;
   margin: clamp(26px, 4vw, 55px) 0;
   padding: clamp(15px, 3vw, 30px);
-  border-radius: 18px;
-  border: 1px solid #ecc2ca;
-  background: #f9e6e8;
-  color: #542538;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--ac-accent-border);
+  background: var(--ac-accent-light);
+  color: var(--ac-ink);
 }
 .academy .ac-outcome-icon {
-  color: #992745;
+  color: var(--ac-accent);
   border-radius: 12px;
   padding: 0.58rem;
-  background: #f5d4da;
+  background: var(--site-panel);
   flex: none;
 }
 .academy .ac-outcome h2 {
@@ -148,7 +148,7 @@
 }
 .academy .ac-syllabus li > span {
   font-family: ui-monospace, monospace;
-  color: #992745;
+  color: var(--ac-accent);
   font-size: 0.88rem;
   align-self: start;
   padding-top: 0.11rem;
@@ -165,12 +165,12 @@
   gap: 0.6rem;
   padding: 1.15rem;
   border: 1px solid var(--ac-line);
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   color: var(--ac-ink);
 }
 .academy .ac-next:hover {
-  background: #f9e6e8;
-  border-color: #d9a2b3;
+  background: var(--ac-accent-light);
+  border-color: var(--ac-accent-border);
 }
 .academy .ac-next strong {
   display: block;
@@ -184,10 +184,10 @@
 .academy .ac-card {
   min-width: 0;
   padding: clamp(18px, 3vw, 30px);
-  background: #fff;
+  background: var(--ac-card);
   border: 1px solid var(--ac-line);
-  border-radius: 20px;
-  box-shadow: 0 16px 42px -35px #73274555;
+  border-radius: var(--control-radius);
+  box-shadow: 0 16px 42px -35px color-mix(in srgb, var(--ac-ink) 24%, transparent);
 }
 .academy .ac-card h2 {
   font-size: clamp(1.38rem, 2.1vw, 2rem);
@@ -212,10 +212,10 @@
   display: flex;
   align-items: center;
   gap: 0.52rem;
-  color: #6f1934;
+  color: var(--ac-accent-dark);
   font-size: 0.82rem;
   font-weight: 650;
-  background: #f9e6e8;
+  background: var(--ac-accent-light);
   border-radius: 40px;
   padding: 0.38rem 0.64rem;
 }
@@ -225,7 +225,7 @@
 }
 .academy .ac-text-link,
 .academy .ac-text-button {
-  color: #6f1934;
+  color: var(--ac-accent-dark);
   text-decoration: underline;
   text-underline-offset: 0.22rem;
   font-size: 0.87rem;
@@ -254,8 +254,8 @@
 }
 .academy .ac-review-toggle {
   border: 1px solid var(--ac-line);
-  border-radius: 9px;
-  background: #fff;
+  border-radius: var(--control-radius);
+  background: var(--ac-card);
   font-size: 0.9rem;
   min-height: 44px;
   padding: 0.6rem 0.85rem;
@@ -263,14 +263,14 @@
   cursor: pointer;
 }
 .academy .ac-review-toggle[aria-pressed="true"] {
-  background: #6f1934;
-  color: #fff;
-  border-color: #6f1934;
+  background: var(--ac-accent);
+  color: var(--on-action);
+  border-color: var(--ac-accent);
 }
 .academy .ac-feedback {
   padding: 0.75rem 1rem;
-  background: #f9e6e8;
-  color: #542538;
+  background: var(--ac-accent-light);
+  color: var(--ac-ink);
   border-radius: 0.65rem;
   font-size: 0.92rem;
   line-height: 1.5;
